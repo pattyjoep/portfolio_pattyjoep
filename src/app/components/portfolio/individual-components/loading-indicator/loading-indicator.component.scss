@@ -4,10 +4,8 @@
     left: 0;
     top: 0;
     right: 0;
-    bottom: 45px;
+    bottom: 0;
     background-color: transparent;
-    opacity: 0.5;
-    backdrop-filter: blur(5px);
     border-radius: 10px;
 
     .indicator {
@@ -44,7 +42,7 @@
                 display: block;
                 width: 20px;
                 height: 20px;
-                background-color: #cb7eff;
+                background-color: var(--accent);
 
                 &.top {
                     top: 0;

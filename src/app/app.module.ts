@@ -14,6 +14,7 @@ import { ContactFormComponent } from "./components/contact-form/contact-form.com
 import { ReactiveFormsModule } from "@angular/forms";
 import { RangeSliderComponent } from "./components/portfolio/individual-components/range-slider/range-slider.component";
 import { LoadingIndicatorComponent } from "./components/portfolio/individual-components/loading-indicator/loading-indicator.component";
+import { ExperienceComponent } from "./components/experience/experience.component";
 
 @NgModule({
     declarations: [
@@ -28,6 +29,7 @@ import { LoadingIndicatorComponent } from "./components/portfolio/individual-com
         ContactFormComponent,
         RangeSliderComponent,
         LoadingIndicatorComponent,
+        ExperienceComponent,
     ],
     imports: [BrowserModule, BrowserAnimationsModule, AppRoutingModule, ReactiveFormsModule],
     providers: [],

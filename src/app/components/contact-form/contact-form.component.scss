@@ -1,87 +1,121 @@
-@import "../../../scss/custom-variables.scss";
-form {
-    max-width: 425px;
-    background-color: #e1e1e1;
-    padding: 15px 10px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 5px #4f4f4f;
+@use "../../../scss/custom-variables" as *;
 
-    h2 {
-        text-align: center;
+.contact {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 80px);
+
+    @media (width <= $screenSize-desktop) {
+        grid-template-columns: 1fr;
     }
 
-    .form-inputs {
-        gap: 0;
-        margin-top: 10px;
+    &__intro {
+        display: grid;
+        align-content: start;
+        gap: 16px;
 
-        .form-group {
-            position: relative;
-            width: 100%;
-            margin-bottom: 15px;
+        h2 {
+            font-size: clamp(28px, 4vw, 40px);
+        }
 
-            label {
-                position: absolute;
-                width: 78px;
-                line-height: 45px;
-                background-color: #f2f2f2;
-                font-size: 14px;
-                padding: 0 8px;
-                border-radius: 5px;
-            }
-
-            input,
-            select,
-            textarea {
-                width: 100%;
-                font-family: $fontFamilyBody;
-                font-size: 16px;
-                font-weight: 500;
-                padding: 10px 10px 10px 100px;
-                box-sizing: border-box;
-                border: none;
-                border-radius: 5px;
-
-                &:focus {
-                    outline: none;
-                    box-shadow: none;
-                }
-            }
-
-            input,
-            select {
-                height: 45px;
-            }
-
-            textarea {
-                height: 150px;
-                resize: none;
-            }
-
-            .input-validation-error {
-                position: absolute;
-                top: 12px;
-                right: 5px;
-                display: block;
-                width: auto;
-                color: #9d2626;
-                font-size: 14px;
-                text-align: center;
-                padding: 0px 5px;
-                border: 1px dashed;
-                border-radius: 5px;
-            }
-
-            .contact-form-message-input-character-count {
-                position: absolute;
-                left: 5px;
-                bottom: 5px;
-            }
+        > p:not(.eyebrow) {
+            color: var(--text-muted);
         }
     }
 
-    .form-actions {
-        justify-content: space-evenly;
-        align-items: inherit;
-        gap: 0;
+    &__channels {
+        display: grid;
+        gap: 12px;
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        span {
+            width: 72px;
+            font-family: $fontFamilyMono;
+            font-size: 12px;
+            color: var(--text-subtle);
+        }
+    }
+
+    &__form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 16px;
+        padding: clamp(24px, 4vw, 32px);
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+
+        @media (width <= $screenSize-mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.field {
+    position: relative;
+    display: grid;
+    gap: 8px;
+
+    &--full {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        color: var(--text);
+        background-color: var(--bg);
+        padding: 11px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        transition:
+            border-color 0.2s var(--ease),
+            box-shadow 0.2s var(--ease);
+
+        &:hover {
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        &:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+    }
+
+    textarea {
+        min-height: 140px;
+        resize: vertical;
+    }
+
+    &__error {
+        position: absolute;
+        top: 0;
+        right: 0;
+        font-size: 12px;
+        color: var(--danger);
+    }
+
+    &__count {
+        justify-self: end;
+        font-family: $fontFamilyMono;
+        font-size: 12px;
+        color: var(--text-subtle);
     }
 }

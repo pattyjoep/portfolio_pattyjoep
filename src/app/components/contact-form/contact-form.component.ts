@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { trigger, transition, style, animate } from "@angular/animations";
+import { DataService } from "../../services/data/data.service";
 
 @Component({
     selector: "app-contact-form",
@@ -11,11 +12,11 @@ import { trigger, transition, style, animate } from "@angular/animations";
             transition(":enter", [
                 // plays when element is added
                 style({ opacity: 0 }),
-                animate(".5s ease-in-out", style({ opacity: 1 })),
+                animate(".2s ease-out", style({ opacity: 1 })),
             ]),
             transition(":leave", [
                 // plays when element is removed
-                animate(".5s ease-in-out", style({ opacity: 0 })),
+                animate(".15s ease-in", style({ opacity: 0 })),
             ]),
         ]),
     ],
@@ -37,5 +38,5 @@ export class ContactFormComponent {
     });
     formSubmissionURL = "https://formspree.io/f/myzwwvor";
 
-    constructor() {}
+    constructor(public data: DataService) {}
 }

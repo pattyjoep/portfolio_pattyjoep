@@ -1,0 +1,134 @@
+@use "../../../scss/custom-variables" as *;
+
+.timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.role {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+
+    @media (width <= $screenSize-tablet) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    &__meta {
+        display: grid;
+        align-content: start;
+        gap: 4px;
+        font-family: $fontFamilyMono;
+        font-size: 13px;
+        color: var(--text-subtle);
+
+        @media (width <= $screenSize-tablet) {
+            display: flex;
+            gap: 16px;
+        }
+    }
+
+    &__dates {
+        color: var(--text-muted);
+    }
+
+    &__body {
+        display: grid;
+        gap: 16px;
+        max-width: 720px;
+    }
+
+    &__title {
+        font-size: 20px;
+        letter-spacing: -0.015em;
+    }
+
+    &__company {
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+
+    &__summary {
+        color: var(--text-muted);
+    }
+
+    &__highlights {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            position: relative;
+            padding-left: 20px;
+            font-size: 15px;
+            color: var(--text);
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0.72em;
+                left: 0;
+                width: 8px;
+                height: 1px;
+                background-color: var(--accent);
+            }
+        }
+    }
+}
+
+.toolkit {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+
+    @media (width <= $screenSize-tablet) {
+        grid-template-columns: 1fr;
+    }
+
+    &__title {
+        font-family: $fontFamilyMono;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--text-muted);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin: 0;
+
+        @media (width <= $screenSize-desktop) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    &__group {
+        dt {
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        dd {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--text-muted);
+        }
+    }
+
+    &__resume {
+        margin-top: 24px;
+    }
+}

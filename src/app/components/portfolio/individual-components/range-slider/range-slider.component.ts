@@ -29,6 +29,6 @@ export class RangeSliderComponent {
         const val = Number(slider.value);
         const percent = ((val - min) / (max - min)) * 100;
 
-        slider.style.background = `linear-gradient(to right, #00f260 0%, #0575e6 ${percent}%, #ddd ${percent}%, #ddd 100%)`;
+        slider.style.background = `linear-gradient(to right, #6cc4bc 0%, #93dcd5 ${percent}%, #2a3038 ${percent}%, #2a3038 100%)`;
     }
 }

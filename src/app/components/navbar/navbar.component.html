@@ -1,11 +1,19 @@
-<nav class="display-flex">
-  <button (click)="windowService.openGithub()">
-    <i class="fa-brands fa-github"></i> Github
-  </button> 
-  <button (click)="windowService.openLinkedIn()">
-    <i class="fa-brands fa-linkedin"></i> LinkedIn
-  </button> 
-  <button (click)="windowService.downloadResume()">
-    <i class="fa-solid fa-file-arrow-down"></i> Resume
-  </button> 
-</nav>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="#top" class="wordmark" aria-label="Patrick Petro, back to top">
+      <span class="wordmark__mark">PP</span>
+      <span class="wordmark__name">Patrick Petro</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#components">Components</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="btn btn--ghost btn--sm" [href]="data.url_resume" target="_blank" rel="noopener">
+      Résumé <i class="fa-solid fa-arrow-down"></i>
+    </a>
+  </div>
+</header>

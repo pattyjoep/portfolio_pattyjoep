@@ -1,33 +1,39 @@
-<h1>Projects</h1>
-<div class="projects display-flex">
-  @for (project of projects; track project) {
-    <div class="project-card">
-      <div class="project-card-header">
-        <h2>{{project.title}}</h2>
-      </div>
-      <div (click)="flipCardBody(project.id)" class="project-card-body">
-        <div class="flip-container">
-          <div class="flip-content" [ngClass]="{ flipped: selectedCardId === project.id }">
-            <div class="front">
-              <img src="assets/images/thumbnails/projectThumbnail_{{project.thumbnail}}.png" class="project-thumbnail" alt="">
-              <a class="project-learn-more-link">
-                <i class="fa-solid fa-circle-info"></i>
-              </a>
-            </div>
-            <div class="back">
-              <p>{{project.description}}</p>
-            </div>
+<section class="section container" id="work">
+  <header class="section-header">
+    <p class="eyebrow">Selected work</p>
+    <h2>Side projects</h2>
+    <p>Small, focused apps I've built and maintain outside of client work.</p>
+  </header>
+
+  <div class="projects">
+    @for (project of projects; track project.id) {
+      <article class="project">
+        <a class="project__media" [href]="project.url_production" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img
+            [src]="'assets/images/thumbnails/projectThumbnail_' + project.thumbnail + '.png'"
+            alt=""
+            loading="lazy"
+            width="1920"
+            height="1080">
+        </a>
+        <div class="project__body">
+          <h3 class="project__title">{{ project.title }}</h3>
+          <p class="project__description">{{ project.description }}</p>
+          <ul class="tags" aria-label="Technologies">
+            @for (tech of project.stack; track tech) {
+              <li>{{ tech }}</li>
+            }
+          </ul>
+          <div class="project__links">
+            <a class="text-link" [href]="project.url_production" target="_blank" rel="noopener">
+              Live demo <i class="fa-solid fa-arrow-right ext"></i>
+            </a>
+            <a class="text-link" [href]="project.url_repo" target="_blank" rel="noopener">
+              Source <i class="fa-solid fa-arrow-right ext"></i>
+            </a>
           </div>
         </div>
-      </div>
-      <div class="project-card-footer display-flex">
-        <button (click)="windowService.openTab(project.url_repo)" class="project-card-footer-button">
-          <i class="fa-brands fa-github"></i> Repo
-        </button>
-        <button (click)="windowService.openTab(project.url_production)" class="project-card-footer-button">
-          <i class="fa-solid fa-up-right-from-square"></i> Demo
-        </button>
-      </div>
-    </div>
-  }
-</div>
+      </article>
+    }
+  </div>
+</section>

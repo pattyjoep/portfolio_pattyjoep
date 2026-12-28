@@ -1,22 +1,28 @@
-<h1>Components</h1>
-<div class="individual-components display-flex">
-  @for (individualComponent of individualComponents; track individualComponent) {
-    <div class="individual-component-card">
-      @if (individualComponent.selector === 'toggleSwitch') {
-        <app-toggle-switch></app-toggle-switch>
-      }
-      @if (individualComponent.selector === 'navMenu') {
-        <app-navigation-menu></app-navigation-menu>
-      }
-      @if (individualComponent.selector === 'rangeSlider') {
-        <app-range-slider></app-range-slider>
-      }
-      @if (individualComponent.selector === 'loadIndicator') {
-        <app-loading-indicator></app-loading-indicator>
-      }
-      <div class="individual-component-card-footer">
-        <h2>{{individualComponent.title}}</h2>
-      </div>
-    </div>
-  }
-</div>
+<section class="section container" id="components">
+  <header class="section-header">
+    <p class="eyebrow">Component lab</p>
+    <h2>Interaction details</h2>
+    <p>Self-contained UI experiments in motion, state and accessibility. Every one is live, so try them out.</p>
+  </header>
+
+  <div class="lab">
+    @for (individualComponent of individualComponents; track individualComponent.selector) {
+      <figure class="demo">
+        <div class="demo__stage">
+          <div class="demo__canvas">
+            @switch (individualComponent.selector) {
+              @case ('toggleSwitch') { <app-toggle-switch></app-toggle-switch> }
+              @case ('navMenu') { <app-navigation-menu></app-navigation-menu> }
+              @case ('rangeSlider') { <app-range-slider></app-range-slider> }
+              @case ('loadIndicator') { <app-loading-indicator></app-loading-indicator> }
+            }
+          </div>
+        </div>
+        <figcaption class="demo__caption">
+          <h3>{{ individualComponent.title }}</h3>
+          <p>{{ individualComponent.description }}</p>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>

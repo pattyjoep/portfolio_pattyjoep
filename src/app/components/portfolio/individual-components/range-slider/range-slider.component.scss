@@ -1,4 +1,4 @@
-@import "../../../../../scss/custom-variables.scss";
+@use "../../../../../scss/custom-variables" as *;
 
 .range-slider {
     -webkit-appearance: none;
@@ -27,7 +27,7 @@
         width: 25px;
         height: 25px;
         background: white;
-        border: 2px solid #0575e6;
+        border: 2px solid var(--accent);
         border-radius: 50%;
         cursor: pointer;
         margin-top: -8px;
@@ -36,14 +36,16 @@
         width: 25px;
         height: 25px;
         background: white;
-        border: 2px solid #0575e6;
+        border: 2px solid var(--accent);
         border-radius: 50%;
         cursor: pointer;
     }
 }
 
 p {
+    margin: 12px 0 0;
     text-align: center;
+    color: var(--text-muted);
 }
 
 .badge {
@@ -52,7 +54,11 @@ p {
     right: -10px;
     width: 30px;
     height: 30px;
-    background: linear-gradient(to right, #9f3308, #912626);
+    color: #06201e;
+    background: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
     border-radius: 50%;
     text-align: center;
 
@@ -63,5 +69,6 @@ p {
 
     p {
         margin: 5px;
+        color: inherit;
     }
 }

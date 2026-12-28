@@ -8,5 +8,5 @@ import { Component, ChangeDetectionStrategy } from "@angular/core";
     standalone: false,
 })
 export class AppComponent {
-    constructor() {}
+    year = new Date().getFullYear();
 }
