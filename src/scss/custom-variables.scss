@@ -7,8 +7,16 @@ $screenSize-desktopLarge: 1013px;
 $screenSize-desktopXL: 1061px;
 
 // fonts
-$fontFamilyHeader: Dosis, "Trebuchet MS", sans-serif;
-$fontFamilyBody: Dosis, "Trebuchet MS", sans-serif;
-
-// buttons
-$button--letter-Spacing: 2px;
+$fontFamilyHeader:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+$fontFamilyBody:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+$fontFamilyMono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

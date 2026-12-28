@@ -1,16 +1,18 @@
-<main class="main">
-  <app-navbar></app-navbar>
-  <div class="content display-flex">
-    <app-info></app-info>
-    <div class="tile content-tile content-tile-projects">
-      <app-projects></app-projects>
-    </div>
-    <div class="tile content-tile content-tile-individual-components">
-      <app-individual-components></app-individual-components>
-    </div>
-    <app-contact-form></app-contact-form>
-  </div>
+<app-navbar></app-navbar>
 
-  <router-outlet />
-
+<main id="main">
+  <app-info></app-info>
+  <app-experience></app-experience>
+  <app-projects></app-projects>
+  <app-individual-components></app-individual-components>
+  <app-contact-form></app-contact-form>
 </main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© {{ year }} Patrick Petro</p>
+    <p>Built with Angular · Hosted on Netlify</p>
+  </div>
+</footer>
+
+<router-outlet />

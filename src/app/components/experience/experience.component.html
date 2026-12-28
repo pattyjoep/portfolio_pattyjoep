@@ -1,0 +1,49 @@
+<section class="section container" id="experience">
+  <header class="section-header">
+    <p class="eyebrow">Experience</p>
+    <h2>Where I've made an impact</h2>
+  </header>
+
+  <ol class="timeline">
+    @for (role of data.experience; track role.company) {
+      <li class="role">
+        <div class="role__meta">
+          <span class="role__dates">{{ role.start }} – {{ role.end }}</span>
+          <span class="role__location">{{ role.location }}</span>
+        </div>
+        <div class="role__body">
+          <h3 class="role__title">{{ role.title }} <span class="role__company">· {{ role.company }}</span></h3>
+          <p class="role__summary">{{ role.summary }}</p>
+          <ul class="role__highlights">
+            @for (highlight of role.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            @for (tech of role.stack; track tech) {
+              <li>{{ tech }}</li>
+            }
+          </ul>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <div class="toolkit">
+    <h3 class="toolkit__title">Toolkit</h3>
+    <dl class="toolkit__grid">
+      @for (group of data.skills; track group.label) {
+        <div class="toolkit__group">
+          <dt>{{ group.label }}</dt>
+          @for (item of group.items; track item) {
+            <dd>{{ item }}</dd>
+          }
+        </div>
+      }
+    </dl>
+  </div>
+
+  <a class="text-link toolkit__resume" [href]="data.url_resume" target="_blank" rel="noopener">
+    View full résumé <i class="fa-solid fa-arrow-right ext"></i>
+  </a>
+</section>

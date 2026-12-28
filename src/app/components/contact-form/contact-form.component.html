@@ -1,102 +1,85 @@
-<form [action]="formSubmissionURL" method="POST">
-  <h2>Let's Connect!</h2>
-  <div class="form-inputs display-flex">
-    <!-- first name -->
-    <div class="form-group">
-      <label for="nameFirst">
-        <i class="fa-solid fa-user"></i>&nbsp; First Name
-      </label>
-      <input id="nameFirst" name="nameFirst" type="text" minlength="2" maxlength="50" [formControl]="form.controls.name_first">
-      @if (form.controls.name_first.hasError('required')) {
-        <span class="input-validation-error" @fadeInOut>
-          Required
-        </span>
-      }
-      @if (form.controls.name_first.hasError('minlength')) {
-        <span class="input-validation-error" @fadeInOut>
-          Minimum 2 characters
-        </span>
-      }
-    </div>
-
-    <!-- last name -->
-    <div class="form-group">
-      <label for="nameLast">
-        <i class="fa-solid fa-user"></i>&nbsp; Last Name
-      </label>
-      <input id="nameLast" name="nameLast" type="text" minlength="2" maxlength="50" [formControl]="form.controls.name_last">
-      @if (form.controls.name_last.hasError('required')) {
-        <span class="input-validation-error" @fadeInOut>
-          Required
-        </span>
-      }
-      @if (form.controls.name_last.hasError('minlength')) {
-        <span class="input-validation-error" @fadeInOut>
-          Minimum 2 characters
-        </span>
-      }
-    </div>
-
-    <!-- email -->
-    <div class="form-group">
-      <label for="email">
-        <i class="fa-solid fa-at"></i>&nbsp; Email
-      </label>
-      <input id="email" name="email" type="email" inputmode="email" [formControl]="form.controls.email">
-      @if (form.controls.email.hasError('required')) {
-        <span class="input-validation-error" @fadeInOut>
-          Required
-        </span>
-      }
-      @if (form.controls.email.hasError('email')) {
-        <span class="input-validation-error" @fadeInOut>
-          Invalid Email
-        </span>
-      }
-    </div>
-
-    <!-- phone -->
-    <div class="form-group">
-      <label for="phone">
-        <i class="fa-solid fa-phone"></i>&nbsp; Phone
-      </label>
-      <input id="phone" name="phone" type="tel" inputmode="tel" minlength="10" maxlength="10" [formControl]="form.controls.phone">
-      @if (form.controls.phone.hasError('required')) {
-        <span class="input-validation-error" @fadeInOut>
-          Required
-        </span>
-      }
-      @if (form.controls.phone.hasError('minlength') || form.controls.phone.hasError('pattern')) {
-        <span class="input-validation-error" @fadeInOut>
-          Must be 10 digits
-        </span>
-      }
-    </div>
-
-    <!-- message -->
-    <div class="form-group">
-      <label for="message">
-        <i class="fa-solid fa-keyboard"></i>&nbsp; Message
-      </label>
-      <textarea id="message" name="message" maxlength="1000" [formControl]="form.controls.message"></textarea>
-      @if (form.controls.message.hasError('required')) {
-        <span class="input-validation-error" @fadeInOut>
-          Required
-        </span>
-      }
-      <span class="contact-form-message-input-character-count">
-        {{ form.controls.message.value?.length || 0 }}/1000
-      </span>
-    </div>
+<section class="section container contact" id="contact">
+  <div class="contact__intro">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's build something together.</h2>
+    <p>
+      I'm always open to conversations about front-end roles, collaborations, and interesting problems.
+      Send a note and I'll get back to you within a couple of days.
+    </p>
+    <ul class="contact__channels">
+      <li>
+        <span>Email</span>
+        <a class="text-link" [href]="'mailto:' + data.email">{{ data.email }}</a>
+      </li>
+      <li>
+        <span>LinkedIn</span>
+        <a class="text-link" [href]="data.url_linkedin" target="_blank" rel="noopener">in/patrickjpetro <i class="fa-solid fa-arrow-right ext"></i></a>
+      </li>
+      <li>
+        <span>GitHub</span>
+        <a class="text-link" [href]="data.url_github" target="_blank" rel="noopener">pattyjoep <i class="fa-solid fa-arrow-right ext"></i></a>
+      </li>
+    </ul>
   </div>
 
-  <div class="form-actions display-flex">
-    <!-- <button class="contact-form-button outlined">
-    <i class="fa-solid fa-ban"></i> Cancel
-  </button> -->
+  <form class="contact__form" [action]="formSubmissionURL" method="POST" novalidate>
+    <div class="field">
+      <label for="nameFirst">First name</label>
+      <input id="nameFirst" name="nameFirst" type="text" autocomplete="given-name" minlength="2" maxlength="50" [formControl]="form.controls.name_first">
+      @if (form.controls.name_first.touched && form.controls.name_first.hasError('required')) {
+        <span class="field__error" @fadeInOut>Required</span>
+      }
+      @if (form.controls.name_first.hasError('minlength')) {
+        <span class="field__error" @fadeInOut>Minimum 2 characters</span>
+      }
+    </div>
 
-  <button type="submit" class="contact-form-button" [disabled]="form.invalid">
-    <i class="fa-solid fa-paper-plane"></i> Submit
-  </button>
-</div>
-</form>
+    <div class="field">
+      <label for="nameLast">Last name</label>
+      <input id="nameLast" name="nameLast" type="text" autocomplete="family-name" minlength="2" maxlength="50" [formControl]="form.controls.name_last">
+      @if (form.controls.name_last.touched && form.controls.name_last.hasError('required')) {
+        <span class="field__error" @fadeInOut>Required</span>
+      }
+      @if (form.controls.name_last.hasError('minlength')) {
+        <span class="field__error" @fadeInOut>Minimum 2 characters</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" [formControl]="form.controls.email">
+      @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+        <span class="field__error" @fadeInOut>Required</span>
+      }
+      @if (form.controls.email.hasError('email')) {
+        <span class="field__error" @fadeInOut>Invalid email</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" minlength="10" maxlength="10" [formControl]="form.controls.phone">
+      @if (form.controls.phone.touched && form.controls.phone.hasError('required')) {
+        <span class="field__error" @fadeInOut>Required</span>
+      }
+      @if (form.controls.phone.hasError('minlength') || form.controls.phone.hasError('pattern')) {
+        <span class="field__error" @fadeInOut>Must be 10 digits</span>
+      }
+    </div>
+
+    <div class="field field--full">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" maxlength="1000" [formControl]="form.controls.message"></textarea>
+      @if (form.controls.message.touched && form.controls.message.hasError('required')) {
+        <span class="field__error" @fadeInOut>Required</span>
+      }
+      <span class="field__count">{{ form.controls.message.value?.length || 0 }}/1000</span>
+    </div>
+
+    <div class="field--full">
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="form.invalid">
+        Send message <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </form>
+</section>

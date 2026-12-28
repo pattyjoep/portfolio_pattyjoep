@@ -1,40 +1,41 @@
-<div class="tile info-tile">
-    <div class="info-tile-header display-flex">
-      <div class="image-container">
-        <img src="../assets/images/headshots/headshot_transparent.png" alt=""> 
-      </div>
-      <div class="title">
-        <h1>Patrick Petro</h1>
-        <h2>Front-End Developer</h2>
-        <!-- <div class="display-flex skills-icons">
-          <i class="fa-brands fa-angular"></i>
-          <i class="fa-brands fa-js"></i>
-          <i class="fa-brands fa-css3"></i>
-          <i class="fa-brands fa-bootstrap"></i>
-          <i class="fa-brands fa-html5"></i>
-          <i class="fa-brands fa-python"></i>
-          <i class="fa-brands fa-git-alt"></i>
-          <i class="fa-brands fa-atlassian"></i>
-          <i class="fa-brands fa-figma"></i>
-        </div> -->
-      </div>
-    </div>
-    <div class="info-tile-body">
-      <p><span class="wave">👋</span> Hello! I'm a front-end developer focused on building fast, clean, and engaging web experiences. I've led projects for major campaigns — including a Superbowl LVII sweepstakes site for Ryan Reynolds' Aviation Gin that hit a 99% user retention rate.</p>
-      <p>With a versatile background and strong foundation in Angular, JavaScript, CSS, and Python I specialize in crafting performance-optimizing solutions. Whether it's streamlining your workflows with custom tools, building reusable components to speed up development, or enhancing responsive designs — I've got you covered.</p>
-      <p>I thrive on shaping new ideas and bringing them to life. If you're looking for someone who's not just technical but also passionate about problem-solving, <span class="cta-connect-with-me">connect with me using the form below</span>.</p>
-      <!-- TODO: update cta-connect-with-me to be a link which updates the positioning of the contact form to show over the info tile but below the CTA link -->
-      <p>Let's build something awesome!</p>
-    </div>
-    <div class="info-tile-footer display-flex">
-      <button (click)="windowService.openGithub()" class="info-tile-footer-button">
-        <i class="fa-brands fa-github"></i>
-      </button> 
-      <button (click)="windowService.openLinkedIn()" class="info-tile-footer-button">
-        <i class="fa-brands fa-linkedin"></i>
-      </button> 
-      <button (click)="windowService.downloadResume()" class="info-tile-footer-button">
-        <i class="fa-solid fa-file-arrow-down"></i>
-      </button> 
+<section class="hero container" id="top">
+  <div class="hero__copy">
+    <p class="eyebrow">{{ data.role }} · {{ data.location }}</p>
+
+    <h1 class="hero__title">
+      I build fast, accessible interfaces for products and campaigns <span class="hero__title-accent">at scale.</span>
+    </h1>
+
+    <p class="hero__lede">
+      I'm Patrick, a front-end developer at Avid Marketing Group, specializing in Angular, TypeScript, and reactive state. I've shipped 200+ production sites and apps, from internal product tooling to national campaigns such as <span class="accented">Aviation Gin's Super Bowl LVII sweepstakes</span> and product rebate libraries for <span class="accented">Diageo, Boston Beer Company, Proximo Spirits, Brown-Forman Corporation, Campari Group, New Belgium Brewing, Uncle Arnies,and more!</span>.
+    </p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contact">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="btn btn--ghost" href="#work">View work</a>
+      <span class="hero__social">
+        <a class="icon-link" [href]="data.url_github" target="_blank" rel="noopener" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a class="icon-link" [href]="data.url_linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </span>
     </div>
   </div>
+
+  <div class="hero__portrait">
+    <img src="assets/images/headshots/headshot_transparent.png" alt="Portrait of Patrick Petro" width="280" height="280">
+  </div>
+</section>
+
+<section class="container" aria-label="Highlights">
+  <dl class="stats">
+    @for (stat of data.stats; track stat.label) {
+      <div class="stat">
+        <dt>{{ stat.label }}</dt>
+        <dd>{{ stat.value }}</dd>
+      </div>
+    }
+  </dl>
+</section>

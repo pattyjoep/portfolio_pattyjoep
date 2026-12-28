@@ -1,34 +1,61 @@
-@import "../../../../scss/custom-variables.scss";
+@use "../../../../scss/custom-variables" as *;
 
-.individual-components {
-    // justify-content: start;
-    margin: 10px 0 0;
-    gap: 10px;
+.lab {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
 
-    // @media (width <= $screenSize-mobileMini) {
-    //     gap: 20px;
-    // }
+    @media (width <= $screenSize-desktop) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-    .individual-component-card {
+    @media (width <= $screenSize-mobileMini) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.demo {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    &__stage {
+        display: grid;
+        place-items: center;
+        height: 200px;
+        background-color: var(--surface-2);
+        background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 16px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    // fixed canvas keeps each demo's original geometry intact
+    &__canvas {
         position: relative;
         width: 140px;
         height: 140px;
-        background-color: #363636;
         padding: 10px;
-        border-radius: 10px;
+        font-size: 16px;
+        line-height: normal;
+    }
 
-        @media (width <= $screenSize-mobileMini) {
-            width: 130px;
-            height: 130px;
+    &__caption {
+        display: grid;
+        gap: 4px;
+        padding: 16px 20px 20px;
+
+        h3 {
+            font-size: 15px;
+            letter-spacing: -0.01em;
         }
 
-        .individual-component-card-footer {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 10px;
-            text-align: center;
-            font-size: 14px;
+        p {
+            font-size: 13px;
+            color: var(--text-muted);
         }
     }
 }

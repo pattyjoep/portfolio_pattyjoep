@@ -1,118 +1,126 @@
-@import "../../../scss/custom-variables.scss";
+@use "../../../scss/custom-variables" as *;
 
-// define wave animation
-@keyframes wave {
-    0% {
-        transform: rotate(0deg);
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    padding-top: clamp(64px, 10vw, 120px);
+    padding-bottom: clamp(48px, 7vw, 80px);
+
+    @media (width <= $screenSize-desktop) {
+        grid-template-columns: 1fr;
     }
-    10% {
-        transform: rotate(14deg);
+
+    &__copy {
+        display: grid;
+        gap: 24px;
+        max-width: 720px;
     }
-    20% {
-        transform: rotate(-8deg);
+
+    &__title {
+        font-size: clamp(36px, 5.6vw, 60px);
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
     }
-    30% {
-        transform: rotate(14deg);
+
+    &__title-accent {
+        color: var(--accent);
     }
-    40% {
-        transform: rotate(-4deg);
+
+    &__lede {
+        max-width: 600px;
+        font-size: clamp(16px, 1.6vw, 18px);
+        color: var(--text-muted);
     }
-    50% {
-        transform: rotate(10deg);
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
     }
-    60% {
-        transform: rotate(0deg);
+
+    &__social {
+        display: inline-flex;
+        margin-left: 4px;
     }
-    100% {
-        transform: rotate(0deg);
+
+    &__portrait {
+        position: relative;
+        width: clamp(200px, 24vw, 280px);
+        aspect-ratio: 1;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 30%, #2f5a5c, #14191e 72%);
+        border: 1px solid var(--border-strong);
+        border-radius: 50%;
+
+        @media (width <= $screenSize-desktop) {
+            order: -1;
+            width: 112px;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
     }
 }
 
-.info-tile {
-    max-width: 425px;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 
-    @media (width <= $screenSize-mobileMini) {
-        gap: 5px;
+    @media (width <= $screenSize-desktop) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 28px 24px 28px 0;
+
+    & + & {
+        padding-left: 24px;
+        border-left: 1px solid var(--border);
     }
 
-    .info-tile-header {
-        justify-content: start;
-        gap: 20px;
-        width: 100%;
-
-        @media (width <= $screenSize-mobileMini) {
-            justify-content: center;
-            gap: 10px;
+    @media (width <= $screenSize-desktop) {
+        &:nth-child(odd) {
+            padding-left: 0;
+            border-left: 0;
         }
 
-        .image-container {
-            width: 100px;
-            height: 100px;
-            background: radial-gradient(#fff, #477f88);
-            border: 2px solid #64a19d;
-            border-radius: 50%;
-
-            @media (width <= $screenSize-mobileMini) {
-                width: 120px;
-                height: 120px;
-            }
-
-            img {
-                // filter: drop-shadow(0px 0px 1px #000);
-                border-radius: inherit;
-                object-fit: cover;
-            }
-        }
-
-        .title {
-            h1 {
-                @media (width <= $screenSize-mobileMini) {
-                    text-align: center;
-                }
-            }
-
-            h2 {
-                color: #82d5cf;
-
-                @media (width <= $screenSize-mobileMini) {
-                    text-align: center;
-                }
-            }
-
-            // .skills-icons {
-            //     justify-content: space-between;
-            //     gap: 0;
-            //     font-size: 20px;
-            //     margin: 2px 0 0;
-            // }
+        &:nth-child(n + 3) {
+            border-top: 1px solid var(--border);
         }
     }
-    .info-tile-body {
-        .wave {
-            animation: wave 2s ease-in-out 3;
-            display: inline-block;
-            transform-origin: 70% 70%; /* anchor the rotation around the wrist */
-        }
 
-        .cta-connect-with-me {
-            color: #82d5cf;
-        }
-
-        &:hover {
-            .wave {
-                animation: wave 2s ease-in-out infinite;
-            }
-        }
+    dd {
+        margin: 0;
+        font-size: clamp(28px, 3.4vw, 36px);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.03em;
     }
-    .info-tile-footer {
-        justify-content: start;
-        gap: 25px;
-        width: 100%;
-        margin: auto 0 0;
 
-        @media (width <= $screenSize-desktopXL) {
-            justify-content: space-around;
-            gap: 0;
-        }
+    dt {
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--text-muted);
     }
+}
+
+.accented {
+    color: var(--accent);
+    font-style: italic;
 }

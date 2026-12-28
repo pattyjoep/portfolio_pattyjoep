@@ -1,7 +1,9 @@
-@import "../../../../../scss/custom-variables.scss";
+@use "../../../../../scss/custom-variables" as *;
 
 button {
-    background: linear-gradient(to right, #4d6f8b, #25557c);
+    color: var(--text);
+    background: #2a3038;
+    transition: 0.5s;
 }
 
 .menu {
@@ -15,10 +17,11 @@ button {
         display: grid;
         place-items: center;
         min-width: auto;
+        padding: 10px;
         width: 60px;
         height: 60px;
         border-radius: 50%;
-        background-color: #1968b7;
+        background: var(--accent);
         z-index: 5;
         margin: 0 auto;
         letter-spacing: normal;
@@ -42,7 +45,7 @@ button {
 
         span {
             position: absolute;
-            color: #ffffff;
+            color: #06201e;
             transition: 0.5s;
 
             &.menu-icon {
@@ -85,7 +88,7 @@ button {
                 }
                 &.settings {
                     top: 42px;
-                    right: 105px;
+                    right: 111px;
                     transition-delay: 0.1s;
 
                     @media (width <= $screenSize-mobileMini) {
@@ -94,7 +97,7 @@ button {
                 }
                 &.share {
                     top: 42px;
-                    right: 5px;
+                    right: -1px;
                     transition-delay: 0.4s;
 
                     @media (width <= $screenSize-mobileMini) {

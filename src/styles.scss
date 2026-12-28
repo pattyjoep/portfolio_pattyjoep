@@ -1,136 +1,314 @@
-// custom CSS variables fle
-@import "scss/custom-variables.scss";
+// custom SCSS variables file
+@use "scss/custom-variables" as *;
 
-// Dosis font
-@import url("https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap");
+// ---------------------------------------------------------------------------
+// design tokens
+// ---------------------------------------------------------------------------
+:root {
+    --bg: #0b0d10;
+    --surface: #111418;
+    --surface-2: #171b21;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
 
-body {
-    font-family: $fontFamilyBody;
-    font-weight: 500;
-    color: #0c0c0c;
-    background-color: #080808;
-    background-image: url("assets/images/background.jpg");
-    background-size: cover;
-    background-position: top center;
-    background-repeat: no-repeat;
-    margin: 0;
+    --text: #e8eaed;
+    --text-muted: #9aa3ad;
+    --text-subtle: #6b737d;
+
+    --accent: #6cc4bc;
+    --accent-strong: #93dcd5;
+    --accent-soft: rgba(108, 196, 188, 0.12);
+    --danger: #f08a8a;
+
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 16px;
+
+    --container: 1120px;
+    --gutter: clamp(20px, 5vw, 40px);
+    --section-space: clamp(80px, 12vw, 90px);
+    --header-height: 64px;
+
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    color-scheme: dark;
 }
 
-// default display-flex layout class
-.display-flex {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
+// ---------------------------------------------------------------------------
+// base
+// ---------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 24px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: $fontFamilyBody;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image: radial-gradient(1200px 600px at 85% -10%, rgba(108, 196, 188, 0.08), transparent 60%);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
+    margin: 0;
+    font-family: $fontFamilyHeader;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+p {
     margin: 0;
 }
 
-h1 {
-    letter-spacing: 3px;
-}
-
 img {
-    width: 100%;
-    height: 100%;
-}
-
-.tile {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    min-height: 555px;
-    color: #fff;
-    background-color: #00000099;
-    backdrop-filter: blur(10px);
-    padding: 22px;
-    box-shadow: 0px 0px 5px #0a0a0a;
-    border-radius: 10px;
-    overflow: auto;
+    display: block;
+    max-width: 100%;
 }
 
 a {
-    font-weight: 500;
-    text-decoration: underline;
-    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+}
 
-    &:hover {
-        text-decoration: none;
+::selection {
+    color: var(--bg);
+    background: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+// minimal button reset (component demos layer their own styles on top)
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    &.project-learn-more-link {
-        position: absolute;
-        top: 0;
-        right: 0;
-        font-size: 22px;
-        color: #385f66;
-        background-color: #ffffff;
-        padding: 3px 6px;
-        border-radius: 5px;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
-button {
-    min-width: 130px;
-    color: #fff;
-    background: linear-gradient(to right, #478089, #385e65);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: $button--letter-Spacing;
-    padding: 10px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.5s ease-in-out;
+// ---------------------------------------------------------------------------
+// layout primitives
+// ---------------------------------------------------------------------------
+.container {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
 
-    &.outlined {
-        color: #385f66;
-        background: transparent;
-        border: 2px solid;
+.section {
+    padding-top: var(--section-space);
+}
+
+.section-header {
+    display: grid;
+    gap: 12px;
+    max-width: 640px;
+    margin-bottom: clamp(40px, 6vw, 64px);
+
+    h2 {
+        font-size: clamp(28px, 4vw, 40px);
     }
 
-    &:hover {
-        opacity: 0.9;
-        letter-spacing: 3px;
+    p {
+        color: var(--text-muted);
+        font-size: 17px;
+    }
+}
+
+.eyebrow {
+    font-family: $fontFamilyMono;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+// ---------------------------------------------------------------------------
+// buttons & links
+// ---------------------------------------------------------------------------
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition:
+        background-color 0.2s var(--ease),
+        border-color 0.2s var(--ease),
+        color 0.2s var(--ease),
+        transform 0.2s var(--ease);
+
+    i {
+        font-size: 13px;
+        transition: transform 0.2s var(--ease);
+    }
+
+    &--primary {
+        color: #06201e;
+        background-color: var(--accent);
+
+        &:hover {
+            background-color: var(--accent-strong);
+        }
+    }
+
+    &--ghost {
+        color: var(--text);
+        border-color: var(--border-strong);
+
+        &:hover {
+            border-color: var(--text-muted);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+    }
+
+    &--sm {
+        height: 36px;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    &--block {
+        width: 100%;
+    }
+
+    &:hover i.fa-arrow-right {
+        transform: translateX(3px);
     }
 
     &:disabled {
-        opacity: 0.6;
+        opacity: 0.45;
         cursor: not-allowed;
+    }
+}
 
-        // use base letter-spacing for disabled buttons in a hovered state
-        &:hover {
-            letter-spacing: $button--letter-Spacing;
+.icon-link {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    color: var(--text-muted);
+    border-radius: 999px;
+    transition:
+        color 0.2s var(--ease),
+        background-color 0.2s var(--ease);
+
+    &:hover {
+        color: var(--text);
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    transition: color 0.2s var(--ease);
+
+    i {
+        font-size: 11px;
+        color: var(--text-subtle);
+        transition:
+            transform 0.2s var(--ease),
+            color 0.2s var(--ease);
+    }
+
+    &:hover {
+        color: var(--accent-strong);
+
+        i {
+            color: var(--accent-strong);
+            transform: translateX(3px);
+        }
+
+        i.ext {
+            transform: rotate(-45deg) translateX(3px);
         }
     }
+}
 
-    &.info-tile-footer-button {
-        min-width: 62px;
-        background: transparent;
-        font-size: 34px;
+// component lab demos were authored against content-box sizing; preserve it inside the canvas
+.demo__canvas,
+.demo__canvas *,
+.demo__canvas *::before,
+.demo__canvas *::after {
+    box-sizing: content-box;
+}
 
-        &:hover {
-            scale: 1.1;
-            letter-spacing: $button--letter-Spacing;
-        }
+// rotated arrow used for outbound links
+.ext {
+    transform: rotate(-45deg);
+}
+
+// ---------------------------------------------------------------------------
+// tags
+// ---------------------------------------------------------------------------
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        font-family: $fontFamilyMono;
+        font-size: 12px;
+        line-height: 1;
+        color: var(--accent-strong);
+        background-color: var(--accent-soft);
+        padding: 6px 10px;
+        border-radius: 999px;
     }
-
-    &.project-card-footer-button {
-        min-width: 140px;
-    }
-
-    &.contact-form-button {
-        min-width: 100%;
-        height: 45px;
-    }
-
 }

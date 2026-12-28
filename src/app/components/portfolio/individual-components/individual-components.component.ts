@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { DataService } from "../../../services/data/data.service";
 import { IndividualComponent } from "../../../../models/individual-component.model";
+
 @Component({
     selector: "app-individual-components",
     templateUrl: "./individual-components.component.html",
@@ -9,10 +10,9 @@ import { IndividualComponent } from "../../../../models/individual-component.mod
     standalone: false,
 })
 export class IndividualComponentsComponent {
-    individualComponents: IndividualComponent[] = [];
+    individualComponents: IndividualComponent[];
 
     constructor(private dataService: DataService) {
-        // set individualComponents object array from individualComponents in dataService
         this.individualComponents = this.dataService.individualComponents;
     }
 }

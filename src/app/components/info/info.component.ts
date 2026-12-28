@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from "@angular/core";
-import { WindowService } from "../../services/window/window.service";
+import { DataService } from "../../services/data/data.service";
 
 @Component({
     selector: "app-info",
@@ -9,5 +9,5 @@ import { WindowService } from "../../services/window/window.service";
     standalone: false,
 })
 export class InfoComponent {
-    constructor(public windowService: WindowService) {}
+    constructor(public data: DataService) {}
 }

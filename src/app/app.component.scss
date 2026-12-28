@@ -1,32 +1,15 @@
-@import "../scss/custom-variables.scss";
+.site-footer {
+    margin-top: var(--section-space);
+    border-top: 1px solid var(--border);
 
-.main {
-    max-height: 100dvh;
-    overflow: auto;
-    padding: 0 10px;
-
-    .content {
-        max-width: 1140px;
-        margin: 10px auto;
-
-        .content-tile {
-            max-height: 545px;
-            justify-content: start;
-            align-items: start;
-            flex-grow: 1;
-            flex-basis: 50%;
-
-            @media (width <= $screenSize-tablet) {
-                max-height: unset;
-            }
-
-            &.content-tile-individual-components {
-                min-height: 479px;
-
-                @media (width <= $screenSize-desktopLarge) {
-                    min-height: 200px;
-                }
-            }
-        }
+    &__inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        padding-top: 28px;
+        padding-bottom: 28px;
+        font-size: 13px;
+        color: var(--text-subtle);
     }
 }
