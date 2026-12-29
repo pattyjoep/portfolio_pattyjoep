@@ -1,8 +1,10 @@
+import { isDevMode } from '@angular/core';
 import { AngularAppEngine, createRequestHandler } from '@angular/ssr';
 import { getAllowedHosts, getContext, getTrustProxyHeaders } from '@netlify/angular-runtime/app-engine.js';
 
 const angularAppEngine = new AngularAppEngine({
-  allowedHosts: getAllowedHosts(),
+  // Netlify supplies its hosts via env vars; allow localhost for `ng serve`.
+  allowedHosts: isDevMode() ? [...getAllowedHosts(), 'localhost'] : getAllowedHosts(),
   trustProxyHeaders: getTrustProxyHeaders(),
 });
 
