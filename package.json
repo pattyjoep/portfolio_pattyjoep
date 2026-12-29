@@ -27,7 +27,7 @@
     },
     "devDependencies": {
         "@angular/build": "^22.2.0",
-        "@angular/cli": "^22.2.0",
+        "@angular/cli": "^22.3.2",
         "@angular/compiler-cli": "^22.2.0",
         "@netlify/angular-runtime": "^4.0.0",
         "@types/jasmine": "~5.1.0",
