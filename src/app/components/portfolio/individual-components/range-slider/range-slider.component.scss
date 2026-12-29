@@ -47,28 +47,3 @@ p {
     text-align: center;
     color: var(--text-muted);
 }
-
-.badge {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    width: 30px;
-    height: 30px;
-    color: #06201e;
-    background: var(--accent);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 20px;
-    border-radius: 50%;
-    text-align: center;
-
-    @media (width <= $screenSize-mobileMini) {
-        top: -5px;
-        right: -5px;
-    }
-
-    p {
-        margin: 5px;
-        color: inherit;
-    }
-}

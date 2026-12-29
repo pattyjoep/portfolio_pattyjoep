@@ -143,7 +143,7 @@ button {
     display: grid;
     gap: 12px;
     max-width: 640px;
-    margin-bottom: clamp(40px, 6vw, 64px);
+    margin-bottom: clamp(40px, 3vw, 64px);
 
     h2 {
         font-size: clamp(28px, 4vw, 40px);
