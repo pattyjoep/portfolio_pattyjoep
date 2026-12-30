@@ -19,8 +19,8 @@ export class DataService {
     // headline metrics
     stats: Stat[] = [
         { value: "5+", label: "Years shipping production front-ends" },
-        { value: "200+", label: "Responsive Angular sites & apps delivered" },
-        { value: "50%", label: "Faster project delivery via consolidated user flows" },
+        { value: "300+", label: "Responsive Angular sites & apps delivered" },
+        { value: "2x", label: "Faster project delivery via consolidated user flows" },
         { value: "12k+", label: "Malicious requests blocked every month" },
     ];
 
@@ -33,15 +33,8 @@ export class DataService {
             end: "Present",
             location: "Rocky Hill, CT",
             summary:
-                "Lead front-end delivery for a shopper marketing agency, from the core Angular product to high-traffic national campaigns like Aviation Gin's Super Bowl LVII sweepstakes (99% user retention).",
-            highlights: [
-                "Cut project development time by 50% by consolidating client user flows into shared, reusable patterns.",
-                "Migrated media upload state from component-level to NgRx Store, enabling real-time sync and more consistent UX.",
-                "Built Angular components and services for password validation, profile change detection and list filtering with RxJS.",
-                "Designed a Python bot-defense tool that blocks 12,000+ malicious requests per month.",
-                "Ship and maintain 200+ responsive sites and apps to WCAG AA. Named Employee of the Year, 2021.",
-            ],
-            stack: ["Angular", "TypeScript", "NgRx", "RxJS", "SCSS", "Python"],
+                "Lead front-end delivery from a core Angular product to high-traffic national campaigns and product rebate sites.",
+            stack: ["Angular", "TypeScript", "NgRx", "RxJS", "SCSS", "Material UI", "Python", "Git & Github", "WordPress", "Atlassian", "Figma", "Responsive & Accessibility"],
         },
         {
             company: "Clough, Harbour & Associates",
@@ -49,13 +42,8 @@ export class DataService {
             start: "2019",
             end: "2021",
             location: "Rocky Hill, CT",
-            summary: "Built internal tooling for engineering and compliance workflows at a full-service engineering and design consultancy.",
-            highlights: [
-                "Automated data processing with custom VBA tooling, reducing manual work by 30%.",
-                "Analyzed 1,000+ utility pole structures with purpose-built software, ensuring data integrity and regulatory compliance.",
-                "Reviewed technical specifications for 30+ multi-million dollar projects.",
-            ],
-            stack: ["VBA", "SQL", "Data tooling"],
+            summary: "Built internal tooling for engineering and compliance workflows at a full-service engineering and design consulting firm.",
+            stack: ["JavaScript", "HTML", "CSS", "VBA"],
         },
         {
             company: "Connecticut Online Computer Center",
@@ -63,22 +51,9 @@ export class DataService {
             start: "2016",
             end: "2019",
             location: "Southington, CT",
-            summary: "Progressed through three roles supporting online banking products for a financial technology provider.",
-            highlights: [
-                "Built internal web tools in HTML, CSS and JavaScript that cut ticket resolution time by 20%.",
-                "Ran QA and regression testing on product releases, partnering with developers on fixes before production.",
-                "Held a 90% satisfaction rate across 60+ technical issues per week.",
-            ],
-            stack: ["JavaScript", "HTML", "CSS", "QA"],
+            summary: "Progressed through three roles supporting, testing, and updating online banking products for a financial technology provider.",
+            stack: ["JavaScript", "HTML", "CSS", "Bootstrap", "SQL"],
         },
-    ];
-
-    // toolkit
-    skills: SkillGroup[] = [
-        { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL"] },
-        { label: "Frameworks", items: ["Angular", "React", "NgRx", "RxJS"] },
-        { label: "Styling", items: ["CSS / SCSS", "Material UI", "Bootstrap", "Responsive & a11y"] },
-        { label: "Tooling", items: ["Git & GitHub", "Atlassian", "Figma", "WordPress"] },
     ];
 
     // project data

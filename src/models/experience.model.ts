@@ -5,7 +5,6 @@ export interface Experience {
     end: string;
     location: string;
     summary: string;
-    highlights: string[];
     stack: string[];
 }
 
