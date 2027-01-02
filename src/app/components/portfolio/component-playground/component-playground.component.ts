@@ -3,13 +3,13 @@ import { DataService } from "../../../services/data/data.service";
 import { IndividualComponent } from "../../../../models/individual-component.model";
 
 @Component({
-    selector: "app-individual-components",
-    templateUrl: "./individual-components.component.html",
-    styleUrl: "./individual-components.component.scss",
+    selector: "app-component-playground",
+    templateUrl: "./component-playground.component.html",
+    styleUrl: "./component-playground.component.scss",
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
-export class IndividualComponentsComponent {
+export class ComponentPlaygroundComponent {
     individualComponents: IndividualComponent[];
 
     constructor(private dataService: DataService) {

@@ -5,15 +5,15 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { InfoComponent } from "./components/info/info.component";
 import { ProjectsComponent } from "./components/portfolio/projects/projects.component";
-import { IndividualComponentsComponent } from "./components/portfolio/individual-components/individual-components.component";
+import { ComponentPlaygroundComponent } from "./components/portfolio/component-playground/component-playground.component";
 import { PortfolioComponent } from "./components/portfolio/portfolio.component";
 import { NavbarComponent } from "./components/navbar/navbar.component";
-import { ToggleSwitchComponent } from "./components/portfolio/individual-components/toggle-switch/toggle-switch.component";
-import { NavigationMenuComponent } from "./components/portfolio/individual-components/navigation-menu/navigation-menu.component";
+import { ToggleSwitchComponent } from "./components/portfolio/component-playground/toggle-switch/toggle-switch.component";
+import { NavigationMenuComponent } from "./components/portfolio/component-playground/navigation-menu/navigation-menu.component";
 import { ContactFormComponent } from "./components/contact-form/contact-form.component";
 import { ReactiveFormsModule } from "@angular/forms";
-import { RangeSliderComponent } from "./components/portfolio/individual-components/range-slider/range-slider.component";
-import { LoadingIndicatorComponent } from "./components/portfolio/individual-components/loading-indicator/loading-indicator.component";
+import { RangeSliderComponent } from "./components/portfolio/component-playground/range-slider/range-slider.component";
+import { LoadingIndicatorComponent } from "./components/portfolio/component-playground/loading-indicator/loading-indicator.component";
 import { ExperienceComponent } from "./components/experience/experience.component";
 
 @NgModule({
@@ -21,7 +21,7 @@ import { ExperienceComponent } from "./components/experience/experience.componen
         AppComponent,
         InfoComponent,
         ProjectsComponent,
-        IndividualComponentsComponent,
+        ComponentPlaygroundComponent,
         PortfolioComponent,
         NavbarComponent,
         ToggleSwitchComponent,
